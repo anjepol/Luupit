@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultura Automotriz | Noches de Neón</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent-color: #a78bfa; /* violet-400 */
+        }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px; /* Offset for fixed header */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111114;
+            /* Subtle geometric pattern */
+            background-image:
+                linear-gradient(rgba(17, 17, 20, 0.95), rgba(17, 17, 20, 1)),
+                radial-gradient(
+                    circle at 100% 150%,
+                    transparent 24%,
+                    rgba(255, 255, 255, 0.02) 25%,
+                    rgba(255, 255, 255, 0.02) 28%,
+                    transparent 29%,
+                    transparent 36%,
+                    rgba(255, 255, 255, 0.02) 36%,
+                    rgba(255, 255, 255, 0.02) 40%,
+                    transparent 40%,
+                    transparent
+                ),
+                radial-gradient(
+                    circle at 0 150%,
+                    transparent 24%,
+                    rgba(255, 255, 255, 0.02) 25%,
+                    rgba(255, 255, 255, 0.02) 28%,
+                    transparent 29%,
+                    transparent 36%,
+                    rgba(255, 255, 255, 0.02) 36%,
+                    rgba(255, 255, 255, 0.02) 40%,
+                    transparent 40%,
+                    transparent
+                );
+            background-size: 60px 30px;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), #111114), url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1920&auto=format&fit=crop') no-repeat center center;
+            background-size: cover;
+        }
+        h1, h2, h3 {
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 0.05em;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-color);
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-out;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+        .nav-link.active {
+            color: var(--accent-color);
+        }
+        
+        .card, .interactive-card {
+            border: 2px solid #27272a; /* zinc-800 */
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            opacity: 0;
+        }
+        .card:hover, .interactive-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--accent-color);
+        }
+        .card img {
+            transition: transform 0.4s ease-in-out;
+        }
+        .card:hover img {
+            transform: scale(1.1);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-gray-300">
+
+    <!-- Header & Nav -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center bg-black/30 backdrop-blur-lg border-b border-gray-800">
+            <a href="#home" class="text-2xl font-bold uppercase text-white tracking-widest">Asfalto Nocturno</a>
+            <div class="hidden md:flex space-x-8 text-lg">
+                <a href="#home" class="nav-link text-white font-semibold uppercase">Inicio</a>
+                <a href="#estilos" class="nav-link text-white font-semibold uppercase">Estilos</a>
+                <a href="#glosario" class="nav-link text-white font-semibold uppercase">Glosario</a>
+                <a href="#galeria" class="nav-link text-white font-semibold uppercase">Galería</a>
+                <a href="#presupuesto" class="nav-link text-white font-semibold uppercase">Presupuesto</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section h-screen flex items-center justify-center text-center text-white pt-20">
+        <div class="container mx-auto px-4">
+            <h1 class="text-5xl md:text-8xl font-bold uppercase">
+                El Arte de la <span style="color: var(--accent-color);">Máquina</span>
+            </h1>
+            <p class="mt-4 text-lg md:text-xl font-light max-w-3xl mx-auto text-gray-400">
+                Donde el metal y el neón se encuentran. Una cultura forjada en las calles de Japón y adoptada por el mundo.
+            </p>
+            <a href="#estilos" class="mt-8 inline-block bg-violet-500/10 border-2 border-violet-400 text-violet-300 hover:bg-violet-400 hover:text-black font-bold py-3 px-8 rounded-lg text-lg uppercase transition-colors duration-300 tracking-wider">
+                Explorar Estilos
+            </a>
+        </div>
+    </section>
+
+    <!-- Estilos Section -->
+    <main id="estilos" class="container mx-auto px-6 py-16 md:py-24">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-6xl font-bold text-white uppercase">Tribus del Asfalto</h2>
+            <p class="text-gray-500 mt-2 max-w-2xl mx-auto">Cada categoría es una filosofía única de rendimiento y estilo.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <!-- Card: JDM -->
+            <div class="card bg-zinc-900/50 backdrop-blur-sm rounded-lg"><div class="p-2 overflow-hidden rounded-md"><img src="https://images.unsplash.com/photo-1604862809957-d334d1391b10?q=80&w=600&auto=format&fit=crop" alt="Auto JDM" class="w-full h-56 object-cover rounded-md" onerror="this.src='https://placehold.co/600x400/111114/a78bfa?text=JDM'"/></div><div class="p-6 pt-4"><h3 class="text-3xl font-bold uppercase" style="color: var(--accent-color);">JDM</h3><p class="mt-2">Joyas del mercado japonés, famosas por su ingeniería y potencial de tuning. Leyendas que se convirtieron en íconos culturales gracias a su estética inconfundible.</p></div></div>
+            <!-- Card: Superdeportivos -->
+            <div class="card bg-zinc-900/50 backdrop-blur-sm rounded-lg"><div class="p-2 overflow-hidden rounded-md"><img src="https://images.unsplash.com/photo-1594073335243-76b17c7214a1?q=80&w=600&auto=format&fit=crop" alt="Superdeportivo" class="w-full h-56 object-cover rounded-md" onerror="this.src='https://placehold.co/600x400/111114/a78bfa?text=Supercar'"/></div><div class="p-6 pt-4"><h3 class="text-3xl font-bold uppercase" style="color: var(--accent-color);">Superdeportivos</h3><p class="mt-2">La élite del rendimiento. Construidos con materiales exóticos y diseños extremos. Su único propósito es ofrecer la máxima velocidad y un manejo de precisión quirúrgica.</p></div></div>
+            <!-- Card: GT -->
+            <div class="card bg-zinc-900/50 backdrop-blur-sm rounded-lg"><div class="p-2 overflow-hidden rounded-md"><img src="https://images.unsplash.com/photo-1588439345334-3679a9332159?q=80&w=600&auto=format&fit=crop" alt="Auto Gran Turismo" class="w-full h-56 object-cover rounded-md" onerror="this.src='https://placehold.co/600x400/111114/a78bfa?text=GT'"/></div><div class="p-6 pt-4"><h3 class="text-3xl font-bold uppercase" style="color: var(--accent-color);">Gran Turismo</h3><p class="mt-2">Diseñados para devorar continentes con lujo y velocidad. La máquina perfecta para viajes largos sin sacrificar el rendimiento ni la elegancia.</p></div></div>
+        </div>
+    </main>
+    
+    <!-- Glosario Section -->
+    <section id="glosario" class="container mx-auto px-6 py-16 md:py-24">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-6xl font-bold text-white uppercase">Glosario Nocturno</h2>
+            <p class="text-gray-500 mt-2 max-w-2xl mx-auto">Descifra el lenguaje de las calles.</p>
+        </div>
+        <div class="max-w-4xl mx-auto space-y-4">
+            <!-- Accordion Item 1 -->
+            <div class="interactive-card bg-zinc-900/50 backdrop-blur-sm rounded-lg border-2 border-zinc-800">
+                <button class="accordion-toggle w-full flex justify-between items-center text-left p-6">
+                    <h3 class="text-2xl font-bold uppercase" style="color: var(--accent-color);">Touge</h3>
+                    <svg class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="accordion-content">
+                    <p class="text-gray-400 pb-6 px-6">Literalmente "paso de montaña". Se refiere a las carreras en sinuosas carreteras de montaña, popularizadas en Japón. No se trata solo de velocidad máxima, sino de técnica, control del derrape (drift) y la habilidad del piloto para trazar la línea perfecta en cada curva.</p>
+                </div>
+            </div>
+            <!-- Accordion Item 2 -->
+            <div class="interactive-card bg-zinc-900/50 backdrop-blur-sm rounded-lg border-2 border-zinc-800">
+                <button class="accordion-toggle w-full flex justify-between items-center text-left p-6">
+                    <h3 class="text-2xl font-bold uppercase" style="color: var(--accent-color);">Stance</h3>
+                    <p class="text-gray-400 pb-6 px-6">Una corriente de modificación centrada puramente en la estética. El objetivo es reducir la altura de la suspensión al mínimo y ajustar la inclinación de las ruedas (camber) para que el auto se vea lo más pegado al suelo posible. La funcionalidad a menudo se sacrifica por una apariencia agresiva y llamativa.</p>
+                </div>
+            </div>
+            <!-- Accordion Item 3 -->
+            <div class="interactive-card bg-zinc-900/50 backdrop-blur-sm rounded-lg border-2 border-zinc-800">
+                <button class="accordion-toggle w-full flex justify-between items-center text-left p-6">
+                    <h3 class="text-2xl font-bold uppercase" style="color: var(--accent-color);">Wangan</h3>
+                    <svg class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="accordion-content">
+                    <p class="text-gray-400 pb-6 px-6">Nombrado por la autopista Bayshore Route de Tokio. A diferencia del Touge, el Wangan se enfoca en la velocidad máxima sostenida en largas rectas. Los autos para Wangan son modificados con enormes turbocargadores y aerodinámica para alcanzar velocidades superiores a 300 km/h.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria Section -->
+    <section id="galeria" class="container mx-auto px-6 py-16 md:py-24">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-6xl font-bold text-white uppercase">Galería de Leyendas</h2>
+            <p class="text-gray-500 mt-2 max-w-2xl mx-auto">Máquinas que definieron generaciones.</p>
+        </div>
+        <div class="interactive-card max-w-4xl mx-auto bg-zinc-900/50 backdrop-blur-sm rounded-lg p-4 md:p-8">
+            <div class="relative">
+                <img id="gallery-image" src="" alt="Auto de la galería" class="w-full h-64 md:h-96 object-cover rounded-lg shadow-2xl transition-opacity duration-500" onerror="this.src='https://placehold.co/1200x800/111114/a78bfa?text=Leyenda'"/>
+                <div class="absolute bottom-0 left-0 right-0 bg-black/50 p-4 rounded-b-lg">
+                    <h3 id="gallery-title" class="text-2xl md:text-3xl font-bold uppercase" style="color: var(--accent-color);"></h3>
+                    <p id="gallery-description" class="text-sm md:text-base text-gray-300 mt-1"></p>
+                </div>
+            </div>
+            <div class="flex justify-between items-center mt-6">
+                <button id="prev-btn" class="bg-violet-500/20 border-2 border-violet-500 text-violet-300 hover:bg-violet-500 hover:text-black font-bold py-2 px-6 rounded-lg transition-colors duration-300">Anterior</button>
+                <p id="gallery-counter" class="text-gray-400 font-semibold"></p>
+                <button id="next-btn" class="bg-violet-500/20 border-2 border-violet-500 text-violet-300 hover:bg-violet-500 hover:text-black font-bold py-2 px-6 rounded-lg transition-colors duration-300">Siguiente</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Presupuesto Section -->
+    <section id="presupuesto" class="container mx-auto px-6 py-16 md:py-24">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-6xl font-bold text-white uppercase">Elige tu Máquina</h2>
+            <p class="text-gray-500 mt-2 max-w-2xl mx-auto">Una guía para encontrar tu deportivo ideal según tu presupuesto.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Tier 1: Entrada -->
+            <div class="card bg-zinc-900/50 backdrop-blur-sm rounded-lg p-8 text-center">
+                <h3 class="text-3xl font-bold uppercase" style="color: var(--accent-color);">Deportivo de Entrada</h3>
+                <p class="text-xl font-semibold text-white my-3">$400,000 - $800,000 MXN</p>
+                <p class="text-gray-400">Aquí la prioridad es la diversión y la conexión con el auto. Ligeros, ágiles y con un gran potencial de modificación. La puerta de entrada perfecta al mundo del alto rendimiento.</p>
+                <p class="font-bold text-white mt-4">Ejemplos: Mazda MX-5, Toyota GR86, Subaru BRZ.</p>
+            </div>
+            <!-- Tier 2: Serio -->
+            <div class="card bg-zinc-900/50 backdrop-blur-sm rounded-lg p-8 text-center">
+                <h3 class="text-3xl font-bold uppercase" style="color: var(--accent-color);">Rendimiento Serio</h3>
+                <p class="text-xl font-semibold text-white my-3">$800,000 - $2,500,000 MXN</p>
+                <p class="text-gray-400">Entramos en el territorio de la alta potencia. Motores V8, turbocargadores y un rendimiento capaz de brillar en un circuito. El balance ideal entre uso diario y adrenalina de fin de semana.</p>
+                <p class="font-bold text-white mt-4">Ejemplos: Ford Mustang GT, Chevrolet Corvette, Porsche 718.</p>
+            </div>
+            <!-- Tier 3: Elite -->
+            <div class="card bg-zinc-900/50 backdrop-blur-sm rounded-lg p-8 text-center">
+                <h3 class="text-3xl font-bold uppercase" style="color: var(--accent-color);">La Élite</h3>
+                <p class="text-xl font-semibold text-white my-3">$2,500,000+ MXN</p>
+                <p class="text-gray-400">La cúspide de la ingeniería automotriz. Materiales exóticos y diseños espectaculares. Son obras de arte, exclusividad y potencia en su estado más puro.</p>
+                <p class="font-bold text-white mt-4">Ejemplos: Porsche 911 Turbo, Ferrari 296 GTB, Lamborghini Huracán.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t-2 border-zinc-900 mt-16">
+        <div class="container mx-auto py-6 px-6 text-center text-gray-600">
+            <p>&copy; 2025 Asfalto Nocturno. Forjado en las calles.</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.card, .interactive-card');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section, main');
+
+            // --- Element Animation on Scroll ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in-up');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            animatedElements.forEach((el, index) => {
+                el.style.animationDelay = `${(index % 3) * 100}ms`;
+                observer.observe(el);
+            });
+
+            // --- Active Nav Link on Scroll ---
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: '-40% 0px -40% 0px' });
+
+            sections.forEach(section => {
+                sectionObserver.observe(section);
+            });
+
+            // --- Accordion Logic ---
+            const accordionToggles = document.querySelectorAll('.accordion-toggle');
+            accordionToggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const content = toggle.nextElementSibling;
+                    const icon = toggle.querySelector('svg');
+
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                        content.style.paddingTop = '0';
+                        content.style.paddingBottom = '0';
+                        icon.style.transform = 'rotate(0deg)';
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                        content.style.paddingTop = '0';
+                        content.style.paddingBottom = '1.5rem'; // pb-6
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+
+            // --- Gallery Logic ---
+            const galleryImage = document.getElementById('gallery-image');
+            const galleryTitle = document.getElementById('gallery-title');
+            const galleryDescription = document.getElementById('gallery-description');
+            const galleryCounter = document.getElementById('gallery-counter');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+
+            const galleryItems = [
+                {
+                    image: 'https://images.unsplash.com/photo-1559535332-1d5731627378?q=80&w=1200&auto=format&fit=crop',
+                    title: 'Nissan Skyline GT-R R34',
+                    description: 'El ícono definitivo del JDM. Famoso por su motor RB26DETT y su avanzado sistema de tracción total. Una leyenda del cine y los videojuegos.'
+                },
+                {
+                    image: 'https://images.unsplash.com/photo-1617781812833-5503b88b7156?q=80&w=1200&auto=format&fit=crop',
+                    title: 'Toyota Supra MK4',
+                    description: 'Conocido como el "terror de los superdeportivos". Su motor 2JZ-GTE es legendario por su capacidad para soportar cantidades masivas de potencia.'
+                },
+                {
+                    image: 'https://images.unsplash.com/photo-1619853340596-f761b04ac439?q=80&w=1200&auto=format&fit=crop',
+                    title: 'Mazda RX-7 FD',
+                    description: 'Una obra de arte del diseño automotriz con un motor rotativo único. Su manejo equilibrado y su estética atemporal lo convierten en un favorito de los entusiastas.'
+                },
+                {
+                    image: 'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?q=80&w=1200&auto=format&fit=crop',
+                    title: 'Honda NSX',
+                    description: 'El superdeportivo japonés desarrollado con la ayuda de Ayrton Senna. Combinó fiabilidad con un rendimiento exótico, cambiando el paradigma de los autos deportivos.'
+                }
+            ];
+
+            let currentIndex = 0;
+
+            function updateGallery(index) {
+                const item = galleryItems[index];
+                galleryImage.style.opacity = 0;
+                setTimeout(() => {
+                    galleryImage.src = item.image;
+                    galleryTitle.textContent = item.title;
+                    galleryDescription.textContent = item.description;
+                    galleryCounter.textContent = `${index + 1} / ${galleryItems.length}`;
+                    galleryImage.style.opacity = 1;
+                }, 300);
+            }
+
+            prevBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+                updateGallery(currentIndex);
+            });
+
+            nextBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % galleryItems.length;
+                updateGallery(currentIndex);
+            });
+
+            // Initial gallery load
+            updateGallery(currentIndex);
+        });
+    </script>
+</body>
+</html>
+
